@@ -1,16 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marvel's Heroes</title>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <h2>Here Comes a New Challenger!</h2>
+    <main id="app">
+        <!-- Fase 1: selección de jugador -->
+        <section id="phase-selection" class="phase phase--selection" aria-label="Selección de personaje">
+            <div class="selection-stage">
+                <span class="selection-stage__corner selection-stage__corner--tl" aria-hidden="true"></span>
+                <span class="selection-stage__corner selection-stage__corner--tr" aria-hidden="true"></span>
+                <span class="selection-stage__corner selection-stage__corner--bl" aria-hidden="true"></span>
+                <span class="selection-stage__corner selecaation-stage__corner--br" aria-hidden="true"></span>
+
+                <header class="screen-header screen-header--selection">
+                    <p class="screen-header__eyebrow">Mazo de combate</p>
+                    <h1 class="title title--selection">Elige tu luchador</h1>
+                    <p class="subtitle subtitle--selection">La carta en el centro es la selección. Desliza, usa ← → o pulsa otra carta para centrarla. Vista rejilla si prefieres elegir con un clic. Confirma abajo para continuar.</p>
+                </header>
+
+                <div class="view-switch" role="group" aria-label="Modo de visualización">
+                    <span class="view-switch__label">Vista del mazo</span>
+                    <button type="button" class="btn btn--ghost view-switch__btn is-active" data-view="carousel"
+                        aria-pressed="true">Carrusel</button>
+                    <button type="button" class="btn btn--ghost view-switch__btn" data-view="grid" aria-pressed="false">Rejilla</button>
+                </div>
+
+                <div id="carousel-host" class="carousel-host"></div>
+
+                <aside id="preview-panel" class="preview-panel preview-panel--empty" aria-live="polite">
+                    <p class="preview-panel__hint">En carrusel, la carta centrada muestra aquí sus datos. En rejilla, pulsa una carta.</p>
+                    <div id="preview-content" class="preview-panel__content hidden"></div>
+                </aside>
+
+                <div class="actions-row actions-row--selection">
+                    <button type="button" id="btn-confirm-player" class="btn btn--primary btn--confirm-deck" disabled>Confirmar y sellar mazo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fase 2: rival aleatorio (tragaperras) -->
+        <section id="phase-rival" class="phase" hidden aria-label="Rival aleatorio">
+            <header class="screen-header">
+                <h1 class="title">Tu rival</h1>
+                <p class="subtitle">Se asignará un enemigo al azar. Máx. 2 s de suspense.</p>
+            </header>
+
+            <div class="slot-machine" aria-busy="true">
+                <div class="slot-machine__frame">
+                    <div class="slot-machine__reel" id="slot-reel">
+                        <div class="slot-machine__card" id="slot-card">
+                            <img id="slot-img" alt="" width="120" height="120" hidden />
+                            <span id="slot-name" class="slot-machine__name">???</span>
+                        </div>
+                    </div>
+                    <div class="slot-machine__shine" aria-hidden="true"></div>
+                </div>
+                <p id="slot-status" class="slot-machine__status">Girando…</p>
+            </div>
+
+            <div class="actions-row">
+                <button type="button" id="btn-random-enemy" class="btn btn--primary">Elegir rival aleatorio</button>
+            </div>
+        </section>
+
+        <!-- Fase 3: área de combate (Pokémon — por ahora solo layout) -->
+        <section id="phase-combat" class="phase" hidden aria-label="Combate">
+            <header class="combat-header">
+                <h1 class="title title--combat">Combate</h1>
+                <p class="subtitle">Estilo Pokémon — acciones en la siguiente iteración.</p>
+            </header>
+
+            <div class="battlefield">
+                <div class="battlefield__hud battlefield__hud--enemy">
+                    <div class="hud-name" id="combat-enemy-name">—</div>
+                    <div class="hp-bar hp-bar--enemy">
+                        <div class="hp-bar__fill" id="combat-enemy-hp" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="battlefield__arena">
+                    <div class="sprite-slot sprite-slot--player">
+                        <img id="combat-player-sprite" class="battle-sprite" src="" alt="" />
+                    </div>
+                    <div class="sprite-slot sprite-slot--enemy">
+                        <img id="combat-enemy-sprite" class="battle-sprite battle-sprite--mirrored" src="" alt="" />
+                    </div>
+                </div>
+
+                <div class="battlefield__hud battlefield__hud--player">
+                    <div class="hud-name" id="combat-player-name">—</div>
+                    <div class="hp-bar hp-bar--player">
+                        <div class="hp-bar__fill" id="combat-player-hp" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="combat-dock">
+                <p class="combat-dock__msg" id="combat-message">¿Qué hará tu Pokémon? (próximamente)</p>
+                <div class="combat-dock__grid" aria-hidden="true">
+                    <button type="button" class="btn btn--dock" disabled>Luchar</button>
+                    <button type="button" class="btn btn--dock" disabled>Mochila</button>
+                    <button type="button" class="btn btn--dock" disabled>Pokémon</button>
+                    <button type="button" class="btn btn--dock" disabled>Huir</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <script src="js/clase_heroe.js"></script>
     <script src="js/informacion.js"></script>
 </body>
